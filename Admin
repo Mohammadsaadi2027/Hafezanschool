@@ -1,0 +1,2020 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دبستان حافظان وحی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .modal {
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-emerald-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-green-800 shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="bg-white rounded-full p-2">
+                        <svg class="w-8 h-8 text-green-800" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.84L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.84l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/>
+                        </svg>
+                    </div>
+                    <h1 class="text-white text-xl font-bold">دبستان حافظان وحی</h1>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-6 space-x-reverse">
+                    <button onclick="showPage('home')" class="nav-btn text-white hover:text-green-200 transition-colors">صفحه اصلی</button>
+                    <button onclick="showPage('about')" class="nav-btn text-white hover:text-green-200 transition-colors">درباره ما</button>
+                    <button onclick="showPage('register')" class="nav-btn text-white hover:text-green-200 transition-colors">ثبت نام آنلاین</button>
+                    <button onclick="showPage('resources')" class="nav-btn text-white hover:text-green-200 transition-colors">منابع درسی</button>
+                    <button onclick="showLogin()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors">ورود</button>
+                </div>
+                
+                <button class="md:hidden text-white" onclick="toggleMobileMenu()">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-green-700 px-4 py-2">
+            <button onclick="showPage('home')" class="block w-full text-right text-white py-2 hover:text-green-200">صفحه اصلی</button>
+            <button onclick="showPage('about')" class="block w-full text-right text-white py-2 hover:text-green-200">درباره ما</button>
+            <button onclick="showPage('register')" class="block w-full text-right text-white py-2 hover:text-green-200">ثبت نام آنلاین</button>
+            <button onclick="showPage('resources')" class="block w-full text-right text-white py-2 hover:text-green-200">منابع درسی</button>
+            <button onclick="showLogin()" class="block w-full text-right text-white py-2 hover:text-green-200">ورود</button>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="homePage" class="page">
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-r from-green-600 to-emerald-600 text-white py-20">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <h2 class="text-4xl md:text-6xl font-bold mb-6">به دبستان حافظان وحی خوش آمدید</h2>
+                <p class="text-xl md:text-2xl mb-8 opacity-90">محیطی امن و آموزشی برای رشد و یادگیری فرزندان شما</p>
+                <div class="flex flex-col md:flex-row gap-4 justify-center">
+                    <button onclick="showPage('register')" class="bg-white text-green-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">ثبت نام آنلاین</button>
+                    <button onclick="showLogin()" class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-green-600 transition-colors">ورود به پنل</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4">
+                <h3 class="text-3xl font-bold text-center text-green-800 mb-12">امکانات مدرسه</h3>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+                        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-semibold text-green-800 mb-2">آموزش مجازی</h4>
+                        <p class="text-gray-600">دسترسی به کلاس‌های آنلاین و منابع درسی</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+                        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                                <path fill-rule="evenodd" d="M4 5a2 2 0 012-2h8a2 2 0 012 2v6a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 1a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-semibold text-green-800 mb-2">پیگیری نمرات</h4>
+                        <p class="text-gray-600">مشاهده نمرات و عملکرد تحصیلی</p>
+                    </div>
+                    
+                    <div class="bg-white rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition-shadow">
+                        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                            </svg>
+                        </div>
+                        <h4 class="text-xl font-semibold text-green-800 mb-2">حضور و غیاب</h4>
+                        <p class="text-gray-600">پیگیری حضور و غیاب دانش‌آموزان</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- News Section -->
+        <section class="bg-white py-16">
+            <div class="max-w-7xl mx-auto px-4">
+                <h3 class="text-3xl font-bold text-center text-green-800 mb-12">اخبار و اطلاعیه‌ها</h3>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-green-50 rounded-lg p-6 hover:shadow-lg transition-shadow">
+                        <h4 class="text-lg font-semibold text-green-800 mb-2">شروع سال تحصیلی جدید</h4>
+                        <p class="text-gray-600 mb-3">ثبت نام برای سال تحصیلی ۱۴۰۳-۱۴۰۴ آغاز شده است.</p>
+                        <span class="text-sm text-green-600">۱۵ شهریور ۱۴۰۳</span>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-lg p-6 hover:shadow-lg transition-shadow">
+                        <h4 class="text-lg font-semibold text-green-800 mb-2">کلاس‌های تقویتی</h4>
+                        <p class="text-gray-600 mb-3">کلاس‌های تقویتی ریاضی و علوم برگزار می‌شود.</p>
+                        <span class="text-sm text-green-600">۱۰ شهریور ۱۴۰۳</span>
+                    </div>
+                    
+                    <div class="bg-green-50 rounded-lg p-6 hover:shadow-lg transition-shadow">
+                        <h4 class="text-lg font-semibold text-green-800 mb-2">مسابقات ورزشی</h4>
+                        <p class="text-gray-600 mb-3">مسابقات ورزشی بین کلاسی برگزار خواهد شد.</p>
+                        <span class="text-sm text-green-600">۵ شهریور ۱۴۰۳</span>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8">
+                    <button onclick="showPage('newsManagement')" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors">
+                        مدیریت اخبار و اطلاعیه‌ها
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="aboutPage" class="page hidden">
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-green-800 mb-6">درباره دبستان حافظان وحی</h2>
+                    <p class="text-xl text-gray-600 max-w-3xl mx-auto">ما با بیش از ۲۰ سال تجربه در زمینه آموزش، محیطی امن و پیشرفته برای رشد و یادگیری فرزندان شما فراهم کرده‌ایم.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center mb-16">
+                    <div>
+                        <h3 class="text-2xl font-bold text-green-800 mb-4">چشم‌انداز ما</h3>
+                        <p class="text-gray-600 mb-6">تربیت نسلی خلاق، متفکر و مسئول که بتوانند در آینده نقش مؤثری در جامعه ایفا کنند.</p>
+                        
+                        <h3 class="text-2xl font-bold text-green-800 mb-4">ماموریت ما</h3>
+                        <p class="text-gray-600">ارائه آموزش با کیفیت، توسعه مهارت‌های زندگی و ایجاد محیطی شاد و سالم برای یادگیری.</p>
+                    </div>
+                    
+                    <div class="bg-green-100 rounded-lg p-8">
+                        <h3 class="text-2xl font-bold text-green-800 mb-6">امکانات مدرسه</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-600 ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                کلاس‌های مجهز با تجهیزات مدرن
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-600 ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                آزمایشگاه علوم و کامپیوتر
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-600 ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                کتابخانه و سالن مطالعه
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-600 ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                زمین ورزشی و سالن بدنسازی
+                            </li>
+                            <li class="flex items-center">
+                                <svg class="w-5 h-5 text-green-600 ml-2" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                                بوفه سالم و محیط بازی
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-green-800 mb-6 text-center">تیم مدیریت</h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="bg-green-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-12 h-12 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-semibold text-green-800">آقای احمدی</h4>
+                            <p class="text-gray-600">مدیر مدرسه</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="bg-green-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-12 h-12 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-semibold text-green-800">خانم رضایی</h4>
+                            <p class="text-gray-600">معاون آموزشی</p>
+                        </div>
+                        
+                        <div class="text-center">
+                            <div class="bg-green-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <svg class="w-12 h-12 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-semibold text-green-800">آقای محمدی</h4>
+                            <p class="text-gray-600">معاون پرورشی</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Register Page -->
+    <div id="registerPage" class="page hidden">
+        <section class="py-16">
+            <div class="max-w-4xl mx-auto px-4">
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h2 class="text-3xl font-bold text-green-800 mb-8 text-center">ثبت نام آنلاین</h2>
+                    
+                    <form id="registerForm" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">نام دانش‌آموز</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">نام خانوادگی</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">کد ملی</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">تاریخ تولد</label>
+                                <input type="text" placeholder="۱۳۹۰/۰۱/۰۱" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">پایه تحصیلی</label>
+                            <select required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                                <option value="">انتخاب کنید</option>
+                                <option value="1">اول ابتدایی</option>
+                                <option value="2">دوم ابتدایی</option>
+                                <option value="3">سوم ابتدایی</option>
+                                <option value="4">چهارم ابتدایی</option>
+                                <option value="5">پنجم ابتدایی</option>
+                                <option value="6">ششم ابتدایی</option>
+                            </select>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">نام پدر</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">شماره تماس پدر</label>
+                                <input type="tel" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">نام مادر</label>
+                                <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">شماره تماس مادر</label>
+                                <input type="tel" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">آدرس</label>
+                            <textarea required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="flex items-center">
+                            <input type="checkbox" required class="ml-2 h-4 w-4 text-green-600 focus:ring-green-500 border-gray-300 rounded">
+                            <label class="text-sm text-gray-700">قوانین و مقررات مدرسه را مطالعه کرده و می‌پذیرم</label>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 px-4 rounded-lg transition-colors">
+                            ثبت نام
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Resources Page -->
+    <div id="resourcesPage" class="page hidden">
+        <section class="py-16">
+            <div class="max-w-7xl mx-auto px-4">
+                <h2 class="text-3xl font-bold text-green-800 mb-8 text-center">منابع درسی و آموزش مجازی</h2>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Grade 1 -->
+                    <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+                        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl font-bold text-green-600">۱</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-green-800 mb-4 text-center">اول ابتدایی</h3>
+                        <div class="space-y-2">
+                            <button onclick="showPage('farsiContent')" class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">📚 فارسی</button>
+                            <button onclick="showPage('mathContent')" class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🔢 ریاضی</button>
+                            <button onclick="showPage('scienceContent')" class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🌍 علوم</button>
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🎨 هنر</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Grade 2 -->
+                    <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+                        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl font-bold text-green-600">۲</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-green-800 mb-4 text-center">دوم ابتدایی</h3>
+                        <div class="space-y-2">
+                            <button onclick="showPage('farsiContent')" class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">📚 فارسی</button>
+                            <button onclick="showPage('mathContent')" class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🔢 ریاضی</button>
+                            <button onclick="showPage('scienceContent')" class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🌍 علوم</button>
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🎨 هنر</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Grade 3 -->
+                    <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+                        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl font-bold text-green-600">۳</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-green-800 mb-4 text-center">سوم ابتدایی</h3>
+                        <div class="space-y-2">
+                            <button onclick="showPage('farsiContent')" class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">📚 فارسی</button>
+                            <button onclick="showPage('mathContent')" class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🔢 ریاضی</button>
+                            <button onclick="showPage('scienceContent')" class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🌍 علوم</button>
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🎨 هنر</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Grade 4 -->
+                    <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+                        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl font-bold text-green-600">۴</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-green-800 mb-4 text-center">چهارم ابتدایی</h3>
+                        <div class="space-y-2">
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">📚 فارسی</button>
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🔢 ریاضی</button>
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🌍 علوم</button>
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🌐 اجتماعی</button>
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🎨 هنر</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Grade 5 -->
+                    <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+                        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl font-bold text-green-600">۵</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-green-800 mb-4 text-center">پنجم ابتدایی</h3>
+                        <div class="space-y-2">
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">📚 فارسی</button>
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🔢 ریاضی</button>
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🌍 علوم</button>
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🌐 اجتماعی</button>
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🎨 هنر</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Grade 6 -->
+                    <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+                        <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-2xl font-bold text-green-600">۶</span>
+                        </div>
+                        <h3 class="text-xl font-semibold text-green-800 mb-4 text-center">ششم ابتدایی</h3>
+                        <div class="space-y-2">
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">📚 فارسی</button>
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🔢 ریاضی</button>
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🌍 علوم</button>
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🌐 اجتماعی</button>
+                            <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🎨 هنر</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Online Classes Section -->
+                <div class="mt-16 bg-white rounded-lg shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-green-800 mb-6 text-center">کلاس‌های آنلاین</h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="bg-green-50 rounded-lg p-6">
+                            <h4 class="text-lg font-semibold text-green-800 mb-3">کلاس زنده</h4>
+                            <p class="text-gray-600 mb-4">شرکت در کلاس‌های زنده با معلمان</p>
+                            <button onclick="showPage('liveClass')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors">ورود به کلاس</button>
+                        </div>
+                        
+                        <div class="bg-green-50 rounded-lg p-6">
+                            <h4 class="text-lg font-semibold text-green-800 mb-3">ویدیوهای آموزشی</h4>
+                            <p class="text-gray-600 mb-4">مشاهده ویدیوهای ضبط شده دروس</p>
+                            <button onclick="showPage('videoManagement')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors">مشاهده ویدیوها</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 modal hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-xl p-8 max-w-md w-full mx-4">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-green-800">ورود به سیستم</h3>
+                <button onclick="closeLogin()" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">نام کاربری</label>
+                    <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">رمز عبور</label>
+                    <input type="password" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">نوع کاربر</label>
+                    <select id="userType" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <option value="">انتخاب کنید</option>
+                        <option value="student">دانش‌آموز</option>
+                        <option value="parent">والدین</option>
+                        <option value="teacher">معلم</option>
+                        <option value="admin">مدیر</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-lg transition-colors">
+                    ورود
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="studentDashboard" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-green-800">پنل دانش‌آموز</h2>
+                <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">خروج</button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">نمرات من</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span>ریاضی:</span>
+                            <span class="font-semibold text-green-600">۱۸</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>فارسی:</span>
+                            <span class="font-semibold text-green-600">۱۹</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>علوم:</span>
+                            <span class="font-semibold text-green-600">۱۷</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">حضور و غیاب</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span>حضور:</span>
+                            <span class="font-semibold text-green-600">۲۵ روز</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>غیاب:</span>
+                            <span class="font-semibold text-red-600">۲ روز</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>تأخیر:</span>
+                            <span class="font-semibold text-yellow-600">۱ روز</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">تکالیف</h3>
+                    <div class="space-y-2">
+                        <div class="bg-yellow-50 p-3 rounded-lg">
+                            <p class="font-semibold">ریاضی - صفحه ۲۵</p>
+                            <p class="text-sm text-gray-600">مهلت: فردا</p>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <p class="font-semibold">فارسی - انشا</p>
+                            <p class="text-sm text-gray-600">تحویل داده شده ✓</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">برنامه کلاسی</h3>
+                    <div class="space-y-2">
+                        <div class="flex justify-between">
+                            <span>۸:۰۰ - ۹:۰۰</span>
+                            <span>ریاضی</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>۹:۰۰ - ۱۰:۰۰</span>
+                            <span>فارسی</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>۱۰:۳۰ - ۱۱:۳۰</span>
+                            <span>علوم</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">پیام‌های مدرسه</h3>
+                    <div class="space-y-2">
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <p class="font-semibold">جلسه والدین</p>
+                            <p class="text-sm text-gray-600">فردا ساعت ۱۶:۰۰</p>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <p class="font-semibold">تعطیلات نوروز</p>
+                            <p class="text-sm text-gray-600">از ۲۰ اسفند</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">منابع درسی</h3>
+                    <div class="space-y-2">
+                        <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">📚 کتاب‌های درسی</button>
+                        <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">🎥 ویدیوهای آموزشی</button>
+                        <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">📝 نمونه سوالات</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Parent Dashboard -->
+    <div id="parentDashboard" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-green-800">پنل والدین</h2>
+                <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">خروج</button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">نمرات فرزند</h3>
+                    <div class="space-y-3">
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold">ریاضی</span>
+                                <span class="text-green-600 font-bold">۱۸</span>
+                            </div>
+                            <div class="text-sm text-gray-600 mt-1">آزمون ماهانه</div>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold">فارسی</span>
+                                <span class="text-green-600 font-bold">۱۹</span>
+                            </div>
+                            <div class="text-sm text-gray-600 mt-1">آزمون ماهانه</div>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold">علوم</span>
+                                <span class="text-green-600 font-bold">۱۷</span>
+                            </div>
+                            <div class="text-sm text-gray-600 mt-1">آزمون ماهانه</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">حضور و غیاب</h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span>کل روزهای حضور:</span>
+                            <span class="font-semibold text-green-600">۲۵ روز</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>غیاب موجه:</span>
+                            <span class="font-semibold text-blue-600">۱ روز</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>غیاب غیرموجه:</span>
+                            <span class="font-semibold text-red-600">۱ روز</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span>تأخیر:</span>
+                            <span class="font-semibold text-yellow-600">۱ روز</span>
+                        </div>
+                        <div class="mt-4">
+                            <div class="bg-green-100 rounded-full h-2">
+                                <div class="bg-green-600 h-2 rounded-full" style="width: 92%"></div>
+                            </div>
+                            <p class="text-sm text-gray-600 mt-1">درصد حضور: ۹۲٪</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">پرداخت شهریه</h3>
+                    <div class="space-y-3">
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <span>مهر ماه</span>
+                                <span class="text-green-600 font-semibold">پرداخت شده ✓</span>
+                            </div>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <span>آبان ماه</span>
+                                <span class="text-green-600 font-semibold">پرداخت شده ✓</span>
+                            </div>
+                        </div>
+                        <div class="bg-yellow-50 p-3 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <span>آذر ماه</span>
+                                <span class="text-yellow-600 font-semibold">در انتظار پرداخت</span>
+                            </div>
+                            <button class="w-full mt-2 bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg transition-colors">
+                                پرداخت آنلاین
+                            </button>
+                        </div>
+                        <div class="text-center mt-4">
+                            <p class="text-sm text-gray-600">مبلغ شهریه ماهانه: ۲,۵۰۰,۰۰۰ تومان</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">پیام‌های مدرسه</h3>
+                    <div class="space-y-3">
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold">جلسه والدین</span>
+                                <span class="text-xs text-gray-500">امروز</span>
+                            </div>
+                            <p class="text-sm text-gray-600">جلسه والدین فردا ساعت ۱۶:۰۰ در سالن اجتماعات برگزار می‌شود.</p>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold">تعطیلات نوروز</span>
+                                <span class="text-xs text-gray-500">دیروز</span>
+                            </div>
+                            <p class="text-sm text-gray-600">تعطیلات نوروز از ۲۰ اسفند آغاز می‌شود.</p>
+                        </div>
+                        <div class="bg-yellow-50 p-3 rounded-lg">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-semibold">یادآوری شهریه</span>
+                                <span class="text-xs text-gray-500">۲ روز پیش</span>
+                            </div>
+                            <p class="text-sm text-gray-600">لطفاً شهریه آذر ماه را تا پایان هفته پرداخت نمایید.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">گزارش عملکرد</h3>
+                    <div class="space-y-3">
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <span>میانگین نمرات:</span>
+                                <span class="font-bold text-green-600">۱۸.۰</span>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <span>رتبه در کلاس:</span>
+                                <span class="font-bold text-blue-600">۳ از ۲۵</span>
+                            </div>
+                        </div>
+                        <div class="bg-purple-50 p-3 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <span>فعالیت‌های فوق برنامه:</span>
+                                <span class="font-bold text-purple-600">۵ مورد</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg transition-colors mt-3">
+                            مشاهده گزارش کامل
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">ارتباط با مدرسه</h3>
+                    <div class="space-y-3">
+                        <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">
+                            📞 تماس با دفتر مدرسه
+                        </button>
+                        <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">
+                            👨‍🏫 پیام به معلم کلاس
+                        </button>
+                        <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">
+                            📅 درخواست جلسه حضوری
+                        </button>
+                        <button class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">
+                            📝 ثبت شکایت یا پیشنهاد
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Dashboard -->
+    <div id="teacherDashboard" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-green-800">پنل معلم</h2>
+                <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">خروج</button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">کلاس‌های من</h3>
+                    <div class="space-y-2">
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold">سوم الف</span>
+                                <span class="text-sm text-gray-600">۲۵ نفر</span>
+                            </div>
+                            <p class="text-sm text-gray-600">ریاضی</p>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="flex justify-between items-center">
+                                <span class="font-semibold">سوم ب</span>
+                                <span class="text-sm text-gray-600">۲۳ نفر</span>
+                            </div>
+                            <p class="text-sm text-gray-600">ریاضی</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">ثبت نمره</h3>
+                    <form class="space-y-3">
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option>انتخاب کلاس</option>
+                            <option>سوم الف</option>
+                            <option>سوم ب</option>
+                        </select>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option>انتخاب دانش‌آموز</option>
+                            <option>علی احمدی</option>
+                            <option>محمد رضایی</option>
+                        </select>
+                        <input type="number" placeholder="نمره" min="0" max="20" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg transition-colors">
+                            ثبت نمره
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">حضور و غیاب</h3>
+                    <form class="space-y-3">
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option>انتخاب کلاس</option>
+                            <option>سوم الف</option>
+                            <option>سوم ب</option>
+                        </select>
+                        <input type="date" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                        <button type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition-colors">
+                            مشاهده لیست کلاس
+                        </button>
+                        <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg transition-colors">
+                            ثبت حضور و غیاب
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">گزارش عملکرد</h3>
+                    <div class="space-y-3">
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option>انتخاب کلاس</option>
+                            <option>سوم الف</option>
+                            <option>سوم ب</option>
+                        </select>
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="flex justify-between">
+                                <span>میانگین کلاس:</span>
+                                <span class="font-semibold text-green-600">۱۶.۵</span>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <div class="flex justify-between">
+                                <span>بالاترین نمره:</span>
+                                <span class="font-semibold text-blue-600">۲۰</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg transition-colors">
+                            گزارش تفصیلی
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">برنامه کلاسی</h3>
+                    <div class="space-y-2">
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="flex justify-between">
+                                <span class="font-semibold">شنبه ۸:۰۰</span>
+                                <span>سوم الف</span>
+                            </div>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="flex justify-between">
+                                <span class="font-semibold">شنبه ۹:۰۰</span>
+                                <span>سوم ب</span>
+                            </div>
+                        </div>
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="flex justify-between">
+                                <span class="font-semibold">یکشنبه ۸:۰۰</span>
+                                <span>سوم الف</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">پیام‌ها</h3>
+                    <div class="space-y-2">
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <p class="font-semibold">پیام از والدین</p>
+                            <p class="text-sm text-gray-600">درخواست جلسه حضوری</p>
+                        </div>
+                        <div class="bg-yellow-50 p-3 rounded-lg">
+                            <p class="font-semibold">اطلاعیه مدیریت</p>
+                            <p class="text-sm text-gray-600">جلسه معلمان فردا</p>
+                        </div>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg transition-colors">
+                            مشاهده همه پیام‌ها
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Content Management Pages -->
+    
+    <!-- Farsi Content Page -->
+    <div id="farsiContentPage" class="page hidden">
+        <div class="max-w-6xl mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-green-800">محتوای درس فارسی</h2>
+                <button onclick="showPage('resources')" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">بازگشت</button>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold text-green-800 mb-3">عنوان درس:</label>
+                    <input type="text" id="farsiTitle" placeholder="مثال: آموزش حروف الفبا" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold text-green-800 mb-3">توضیحات درس:</label>
+                    <textarea id="farsiDescription" rows="4" placeholder="توضیح کاملی از درس و اهداف آن..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold text-green-800 mb-3">محتوای درس:</label>
+                    <textarea id="farsiContent" rows="8" placeholder="محتوای کامل درس را اینجا وارد کنید..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold text-green-800 mb-3">تکالیف:</label>
+                    <textarea id="farsiHomework" rows="3" placeholder="تکالیف مربوط به این درس..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold text-green-800 منابع اضافی:</label>
+                    <textarea id="farsiResources" rows="3" placeholder="لینک‌ها و منابع مفید..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                </div>
+                
+                <div class="flex gap-4">
+                    <button onclick="saveFarsiContent()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg transition-colors">ذخیره محتوا</button>
+                    <button onclick="loadFarsiContent()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors">بارگذاری محتوا</button>
+                    <button onclick="clearFarsiContent()" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg transition-colors">پاک کردن</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Math Content Page -->
+    <div id="mathContentPage" class="page hidden">
+        <div class="max-w-6xl mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-green-800">محتوای درس ریاضی</h2>
+                <button onclick="showPage('resources')" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">بازگشت</button>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold text-green-800 mb-3">عنوان درس:</label>
+                    <input type="text" id="mathTitle" placeholder="مثال: جمع و تفریق اعداد" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold text-green-800 mb-3">فرمول‌ها:</label>
+                    <textarea id="mathFormulas" rows="4" placeholder="فرمول‌های مربوط به درس..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold text-green-800 mb-3">مثال‌های حل شده:</label>
+                    <textarea id="mathExamples" rows="8" placeholder="مثال‌های کامل با جواب..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold text-green-800 mb-3">تمرین‌ها:</label>
+                    <textarea id="mathExercises" rows="6" placeholder="تمرین‌های مربوط به درس..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                </div>
+                
+                <div class="flex gap-4">
+                    <button onclick="saveMathContent()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg transition-colors">ذخیره محتوا</button>
+                    <button onclick="loadMathContent()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors">بارگذاری محتوا</button>
+                    <button onclick="clearMathContent()" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg transition-colors">پاک کردن</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Science Content Page -->
+    <div id="scienceContentPage" class="page hidden">
+        <div class="max-w-6xl mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-green-800">محتوای درس علوم</h2>
+                <button onclick="showPage('resources')" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">بازگشت</button>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-lg p-8">
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold text-green-800 mb-3">موضوع درس:</label>
+                    <input type="text" id="scienceTitle" placeholder="مثال: چرخه آب در طبیعت" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold text-green-800 mb-3">مفاهیم کلیدی:</label>
+                    <textarea id="scienceConcepts" rows="4" placeholder="مفاهیم اصلی که باید یاد بگیرند..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold text-green-800 mb-3">آزمایش‌ها:</label>
+                    <textarea id="scienceExperiments" rows="6" placeholder="آزمایش‌های عملی و نحوه انجام..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-lg font-semibold text-green-800 mb-3">سوالات تفکری:</label>
+                    <textarea id="scienceQuestions" rows="4" placeholder="سوالاتی برای تقویت تفکر علمی..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                </div>
+                
+                <div class="flex gap-4">
+                    <button onclick="saveScienceContent()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg transition-colors">ذخیره محتوا</button>
+                    <button onclick="loadScienceContent()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg transition-colors">بارگذاری محتوا</button>
+                    <button onclick="clearScienceContent()" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-lg transition-colors">پاک کردن</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- News Management Page -->
+    <div id="newsManagementPage" class="page hidden">
+        <div class="max-w-6xl mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-green-800">مدیریت اخبار و اطلاعیه‌ها</h2>
+                <button onclick="showPage('home')" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">بازگشت</button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Add News Form -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">افزودن خبر جدید</h3>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">عنوان خبر:</label>
+                        <input type="text" id="newsTitle" placeholder="عنوان خبر..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">متن خبر:</label>
+                        <textarea id="newsContent" rows="4" placeholder="متن کامل خبر..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">تاریخ:</label>
+                        <input type="text" id="newsDate" placeholder="۱۴۰۳/۰۹/۱۵" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    
+                    <button onclick="addNews()" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg transition-colors">افزودن خبر</button>
+                </div>
+                
+                <!-- News List -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">اخبار موجود</h3>
+                    <div id="newsList" class="space-y-3">
+                        <!-- News items will be loaded here -->
+                    </div>
+                    <button onclick="loadNews()" class="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition-colors">بارگذاری اخبار</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Live Class Management -->
+    <div id="liveClassPage" class="page hidden">
+        <div class="max-w-6xl mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-green-800">مدیریت کلاس‌های زنده</h2>
+                <button onclick="showPage('resources')" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">بازگشت</button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Create Live Class -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">ایجاد کلاس زنده</h3>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">نام کلاس:</label>
+                        <input type="text" id="className" placeholder="مثال: ریاضی پایه سوم" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">معلم:</label>
+                        <input type="text" id="teacherName" placeholder="نام معلم..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">تاریخ و ساعت:</label>
+                        <input type="text" id="classDateTime" placeholder="۱۴۰۳/۰۹/۲۰ - ۱۰:۰۰" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">لینک کلاس:</label>
+                        <input type="url" id="classLink" placeholder="https://meet.google.com/..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    
+                    <button onclick="createLiveClass()" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg transition-colors">ایجاد کلاس</button>
+                </div>
+                
+                <!-- Active Classes -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">کلاس‌های فعال</h3>
+                    <div id="liveClassList" class="space-y-3">
+                        <!-- Live classes will be loaded here -->
+                    </div>
+                    <button onclick="loadLiveClasses()" class="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition-colors">بارگذاری کلاس‌ها</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Management Page -->
+    <div id="videoManagementPage" class="page hidden">
+        <div class="max-w-6xl mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-green-800">مدیریت ویدیوهای آموزشی</h2>
+                <button onclick="showPage('resources')" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">بازگشت</button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Add Video Form -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">افزودن ویدیو جدید</h3>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">عنوان ویدیو:</label>
+                        <input type="text" id="videoTitle" placeholder="عنوان ویدیو..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">درس:</label>
+                        <select id="videoSubject" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option value="">انتخاب درس</option>
+                            <option value="farsi">فارسی</option>
+                            <option value="math">ریاضی</option>
+                            <option value="science">علوم</option>
+                            <option value="social">اجتماعی</option>
+                            <option value="art">هنر</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">پایه:</label>
+                        <select id="videoGrade" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option value="">انتخاب پایه</option>
+                            <option value="1">اول</option>
+                            <option value="2">دوم</option>
+                            <option value="3">سوم</option>
+                            <option value="4">چهارم</option>
+                            <option value="5">پنجم</option>
+                            <option value="6">ششم</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">لینک ویدیو:</label>
+                        <input type="url" id="videoUrl" placeholder="https://youtube.com/..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">توضیحات:</label>
+                        <textarea id="videoDescription" rows="3" placeholder="توضیحات ویدیو..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"></textarea>
+                    </div>
+                    
+                    <button onclick="addVideo()" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg transition-colors">افزودن ویدیو</button>
+                </div>
+                
+                <!-- Video List -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">ویدیوهای موجود</h3>
+                    <div id="videoList" class="space-y-3">
+                        <!-- Videos will be loaded here -->
+                    </div>
+                    <button onclick="loadVideos()" class="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition-colors">بارگذاری ویدیوها</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Management Page -->
+    <div id="userManagementPage" class="page hidden">
+        <div class="max-w-6xl mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-green-800">مدیریت کاربران</h2>
+                <button onclick="showPage('home')" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition-colors">بازگشت</button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Add User Form -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">افزودن کاربر جدید</h3>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">نام و نام خانوادگی:</label>
+                        <input type="text" id="userFullName" placeholder="نام کامل..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">نام کاربری:</label>
+                        <input type="text" id="newUsername" placeholder="نام کاربری..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">رمز عبور:</label>
+                        <input type="password" id="newPassword" placeholder="رمز عبور..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">نقش کاربری:</label>
+                        <select id="newUserRole" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option value="">انتخاب نقش</option>
+                            <option value="student">دانش‌آموز</option>
+                            <option value="parent">والدین</option>
+                            <option value="teacher">معلم</option>
+                            <option value="admin">مدیر</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-sm font-medium text-gray-700 mb-2">شماره تماس:</label>
+                        <input type="tel" id="userPhone" placeholder="شماره تماس..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                    </div>
+                    
+                    <button onclick="addUser()" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg transition-colors">افزودن کاربر</button>
+                </div>
+                
+                <!-- User List -->
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">کاربران موجود</h3>
+                    <div id="userList" class="space-y-3">
+                        <!-- Users will be loaded here -->
+                    </div>
+                    <button onclick="loadUsers()" class="w-full mt-4 bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition-colors">بارگذاری کاربران</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="page hidden">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-bold text-green-800">پنل مدیریت</h2>
+                <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">خروج</button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-green-800">۱۵۰</h3>
+                    <p class="text-gray-600">دانش‌آموز</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.84L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.84l-7-3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-blue-800">۱۲</h3>
+                    <p class="text-gray-600">معلم</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V4a2 2 0 00-2-2H6zm1 2a1 1 0 000 2h6a1 1 0 100-2H7zm6 7a1 1 0 011 1v3a1 1 0 11-2 0v-3a1 1 0 011-1zm-3 3a1 1 0 100 2h.01a1 1 0 100-2H10zm-4 1a1 1 0 011-1h.01a1 1 0 110 2H7a1 1 0 01-1-1zm1-4a1 1 0 100 2h.01a1 1 0 100-2H7zm2 0a1 1 0 100 2h.01a1 1 0 100-2H9zm2 0a1 1 0 100 2h.01a1 1 0 100-2H11z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-purple-800">۶</h3>
+                    <p class="text-gray-600">کلاس</p>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6 text-center">
+                    <div class="bg-yellow-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M4 4a2 2 0 00-2 2v4a2 2 0 002 2V6h10a2 2 0 00-2-2H4zm2 6a2 2 0 012-2h8a2 2 0 012 2v4a2 2 0 01-2 2H8a2 2 0 01-2-2v-4zm6 4a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-yellow-800">۹۵٪</h3>
+                    <p class="text-gray-600">نرخ پرداخت</p>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">مدیریت کاربران</h3>
+                    <div class="space-y-3">
+                        <button onclick="showPage('userManagement')" class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">
+                            👨‍🎓 مدیریت دانش‌آموزان
+                        </button>
+                        <button onclick="showPage('userManagement')" class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">
+                            👨‍🏫 مدیریت معلمان
+                        </button>
+                        <button onclick="showPage('userManagement')" class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">
+                            👨‍👩‍👧‍👦 مدیریت والدین
+                        </button>
+                        <button onclick="showPage('userManagement')" class="w-full text-right bg-green-50 hover:bg-green-100 p-3 rounded-lg transition-colors">
+                            ➕ افزودن کاربر جدید
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">مدیریت کلاس‌ها</h3>
+                    <div class="space-y-3">
+                        <button class="w-full text-right bg-blue-50 hover:bg-blue-100 p-3 rounded-lg transition-colors">
+                            📚 مشاهده کلاس‌ها
+                        </button>
+                        <button class="w-full text-right bg-blue-50 hover:bg-blue-100 p-3 rounded-lg transition-colors">
+                            ➕ ایجاد کلاس جدید
+                        </button>
+                        <button class="w-full text-right bg-blue-50 hover:bg-blue-100 p-3 rounded-lg transition-colors">
+                            👥 تخصیص دانش‌آموز
+                        </button>
+                        <button class="w-full text-right bg-blue-50 hover:bg-blue-100 p-3 rounded-lg transition-colors">
+                            📅 برنامه کلاسی
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">گزارشات مالی</h3>
+                    <div class="space-y-3">
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="flex justify-between">
+                                <span>درآمد ماهانه:</span>
+                                <span class="font-semibold text-green-600">۳۷۵ میلیون</span>
+                            </div>
+                        </div>
+                        <div class="bg-yellow-50 p-3 rounded-lg">
+                            <div class="flex justify-between">
+                                <span>معوقات:</span>
+                                <span class="font-semibold text-yellow-600">۱۲.۵ میلیون</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded-lg transition-colors">
+                            گزارش تفصیلی
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">اطلاعیه‌ها</h3>
+                    <div class="space-y-3">
+                        <textarea placeholder="متن اطلاعیه..." class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500" rows="3"></textarea>
+                        <select class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500">
+                            <option>انتخاب مخاطب</option>
+                            <option>همه کاربران</option>
+                            <option>والدین</option>
+                            <option>معلمان</option>
+                            <option>دانش‌آموزان</option>
+                        </select>
+                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded-lg transition-colors">
+                            ارسال اطلاعیه
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">تنظیمات سایت</h3>
+                    <div class="space-y-3">
+                        <button class="w-full text-right bg-purple-50 hover:bg-purple-100 p-3 rounded-lg transition-colors">
+                            🎨 تغییر ظاهر سایت
+                        </button>
+                        <button class="w-full text-right bg-purple-50 hover:bg-purple-100 p-3 rounded-lg transition-colors">
+                            📝 ویرایش محتوا
+                        </button>
+                        <button class="w-full text-right bg-purple-50 hover:bg-purple-100 p-3 rounded-lg transition-colors">
+                            🔧 تنظیمات عمومی
+                        </button>
+                        <button class="w-full text-right bg-purple-50 hover:bg-purple-100 p-3 rounded-lg transition-colors">
+                            💾 پشتیبان‌گیری
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">آمار عملکرد</h3>
+                    <div class="space-y-3">
+                        <div class="bg-green-50 p-3 rounded-lg">
+                            <div class="flex justify-between">
+                                <span>میانگین نمرات:</span>
+                                <span class="font-semibold text-green-600">۱۶.۸</span>
+                            </div>
+                        </div>
+                        <div class="bg-blue-50 p-3 rounded-lg">
+                            <div class="flex justify-between">
+                                <span>نرخ حضور:</span>
+                                <span class="font-semibold text-blue-600">۹۳٪</span>
+                            </div>
+                        </div>
+                        <div class="bg-purple-50 p-3 rounded-lg">
+                            <div class="flex justify-between">
+                                <span>رضایت والدین:</span>
+                                <span class="font-semibold text-purple-600">۴.۵/۵</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-green-800 text-white py-12 mt-16">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">دبستان حافظان وحی</h4>
+                    <p class="text-green-200">محیطی امن و آموزشی برای رشد و یادگیری فرزندان شما</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">دسترسی سریع</h4>
+                    <ul class="space-y-2 text-green-200">
+                        <li><button onclick="showPage('home')" class="hover:text-white transition-colors">صفحه اصلی</button></li>
+                        <li><button onclick="showPage('about')" class="hover:text-white transition-colors">درباره ما</button></li>
+                        <li><button onclick="showPage('register')" class="hover:text-white transition-colors">ثبت نام</button></li>
+                        <li><button onclick="showPage('resources')" class="hover:text-white transition-colors">منابع درسی</button></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">تماس با ما</h4>
+                    <ul class="space-y-2 text-green-200">
+                        <li>📞 ۰۲۱-۱۲۳۴۵۶۷۸</li>
+                        <li>📧 info@noordanesh.ir</li>
+                        <li>📍 تهران، خیابان آزادی</li>
+                        <li>🕐 شنبه تا چهارشنبه ۷:۳۰-۱۶:۰۰</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">شبکه‌های اجتماعی</h4>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <button class="bg-green-700 hover:bg-green-600 p-2 rounded-lg transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </button>
+                        <button class="bg-green-700 hover:bg-green-600 p-2 rounded-lg transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22.46 6c-.77.35-1.6.58-2.46.69.88-.53 1.56-1.37 1.88-2.38-.83.5-1.75.85-2.72 1.05C18.37 4.5 17.26 4 16 4c-2.35 0-4.27 1.92-4.27 4.29 0 .34.04.67.11.98C8.28 9.09 5.11 7.38 3 4.79c-.37.63-.58 1.37-.58 2.15 0 1.49.75 2.81 1.91 3.56-.71 0-1.37-.2-1.95-.5v.03c0 2.08 1.48 3.82 3.44 4.21a4.22 4.22 0 0 1-1.93.07 4.28 4.28 0 0 0 4 2.98 8.521 8.521 0 0 1-5.33 1.84c-.34 0-.68-.02-1.02-.06C3.44 20.29 5.7 21 8.12 21 16 21 20.33 14.46 20.33 8.79c0-.19 0-.37-.01-.56.84-.6 1.56-1.36 2.14-2.23z"/>
+                            </svg>
+                        </button>
+                        <button class="bg-green-700 hover:bg-green-600 p-2 rounded-lg transition-colors">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-green-700 mt-8 pt-8 text-center text-green-200">
+                <p>&copy; ۱۴۰۳ دبستان حافظان وحی. تمامی حقوق محفوظ است.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Global state
+        let currentUser = null;
+        let currentUserType = null;
+
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId + 'Page');
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                targetPage.classList.add('fade-in');
+            }
+            
+            // Close mobile menu if open
+            document.getElementById('mobileMenu').classList.add('hidden');
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Login modal
+        function showLogin() {
+            document.getElementById('loginModal').classList.remove('hidden');
+        }
+
+        function closeLogin() {
+            document.getElementById('loginModal').classList.add('hidden');
+        }
+
+        // Login form handler
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = e.target.querySelector('input[type="text"]').value;
+            const password = e.target.querySelector('input[type="password"]').value;
+            const userType = document.getElementById('userType').value;
+            
+            if (!username || !password || !userType) {
+                alert('لطفاً تمام فیلدها را پر کنید');
+                return;
+            }
+            
+            // Simple authentication (in real app, this would be server-side)
+            currentUser = username;
+            currentUserType = userType;
+            
+            // Hide login modal
+            closeLogin();
+            
+            // Show appropriate dashboard
+            showDashboard(userType);
+        });
+
+        function showDashboard(userType) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show appropriate dashboard
+            let dashboardId;
+            switch(userType) {
+                case 'student':
+                    dashboardId = 'studentDashboard';
+                    break;
+                case 'parent':
+                    dashboardId = 'parentDashboard';
+                    break;
+                case 'teacher':
+                    dashboardId = 'teacherDashboard';
+                    break;
+                case 'admin':
+                    dashboardId = 'adminDashboard';
+                    break;
+                default:
+                    return;
+            }
+            
+            const dashboard = document.getElementById(dashboardId);
+            if (dashboard) {
+                dashboard.classList.remove('hidden');
+                dashboard.classList.add('fade-in');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            currentUserType = null;
+            showPage('home');
+        }
+
+        // Registration form handler
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(e.target);
+            
+            // Show success message (in real app, this would submit to server)
+            alert('ثبت نام با موفقیت انجام شد! پس از بررسی مدارک، اطلاعات ورود به سیستم برای شما ارسال خواهد شد.');
+            
+            // Reset form
+            e.target.reset();
+        });
+
+        // Teacher grade submission
+        document.addEventListener('DOMContentLoaded', function() {
+            const teacherGradeForm = document.querySelector('#teacherDashboard form');
+            if (teacherGradeForm) {
+                teacherGradeForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    alert('نمره با موفقیت ثبت شد!');
+                    e.target.reset();
+                });
+            }
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('loginModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeLogin();
+            }
+        });
+
+        // Content Management Functions
+        
+        // Farsi Content Management
+        function saveFarsiContent() {
+            const content = {
+                title: document.getElementById('farsiTitle').value,
+                description: document.getElementById('farsiDescription').value,
+                content: document.getElementById('farsiContent').value,
+                homework: document.getElementById('farsiHomework').value,
+                resources: document.getElementById('farsiResources').value
+            };
+            
+            localStorage.setItem('farsiContent', JSON.stringify(content));
+            alert('محتوای فارسی با موفقیت ذخیره شد!');
+        }
+        
+        function loadFarsiContent() {
+            const saved = localStorage.getItem('farsiContent');
+            if (saved) {
+                const content = JSON.parse(saved);
+                document.getElementById('farsiTitle').value = content.title || '';
+                document.getElementById('farsiDescription').value = content.description || '';
+                document.getElementById('farsiContent').value = content.content || '';
+                document.getElementById('farsiHomework').value = content.homework || '';
+                document.getElementById('farsiResources').value = content.resources || '';
+                alert('محتوای فارسی بارگذاری شد!');
+            } else {
+                alert('محتوای ذخیره شده‌ای یافت نشد!');
+            }
+        }
+        
+        function clearFarsiContent() {
+            document.getElementById('farsiTitle').value = '';
+            document.getElementById('farsiDescription').value = '';
+            document.getElementById('farsiContent').value = '';
+            document.getElementById('farsiHomework').value = '';
+            document.getElementById('farsiResources').value = '';
+        }
+        
+        // Math Content Management
+        function saveMathContent() {
+            const content = {
+                title: document.getElementById('mathTitle').value,
+                formulas: document.getElementById('mathFormulas').value,
+                examples: document.getElementById('mathExamples').value,
+                exercises: document.getElementById('mathExercises').value
+            };
+            
+            localStorage.setItem('mathContent', JSON.stringify(content));
+            alert('محتوای ریاضی با موفقیت ذخیره شد!');
+        }
+        
+        function loadMathContent() {
+            const saved = localStorage.getItem('mathContent');
+            if (saved) {
+                const content = JSON.parse(saved);
+                document.getElementById('mathTitle').value = content.title || '';
+                document.getElementById('mathFormulas').value = content.formulas || '';
+                document.getElementById('mathExamples').value = content.examples || '';
+                document.getElementById('mathExercises').value = content.exercises || '';
+                alert('محتوای ریاضی بارگذاری شد!');
+            } else {
+                alert('محتوای ذخیره شده‌ای یافت نشد!');
+            }
+        }
+        
+        function clearMathContent() {
+            document.getElementById('mathTitle').value = '';
+            document.getElementById('mathFormulas').value = '';
+            document.getElementById('mathExamples').value = '';
+            document.getElementById('mathExercises').value = '';
+        }
+        
+        // Science Content Management
+        function saveScienceContent() {
+            const content = {
+                title: document.getElementById('scienceTitle').value,
+                concepts: document.getElementById('scienceConcepts').value,
+                experiments: document.getElementById('scienceExperiments').value,
+                questions: document.getElementById('scienceQuestions').value
+            };
+            
+            localStorage.setItem('scienceContent', JSON.stringify(content));
+            alert('محتوای علوم با موفقیت ذخیره شد!');
+        }
+        
+        function loadScienceContent() {
+            const saved = localStorage.getItem('scienceContent');
+            if (saved) {
+                const content = JSON.parse(saved);
+                document.getElementById('scienceTitle').value = content.title || '';
+                document.getElementById('scienceConcepts').value = content.concepts || '';
+                document.getElementById('scienceExperiments').value = content.experiments || '';
+                document.getElementById('scienceQuestions').value = content.questions || '';
+                alert('محتوای علوم بارگذاری شد!');
+            } else {
+                alert('محتوای ذخیره شده‌ای یافت نشد!');
+            }
+        }
+        
+        function clearScienceContent() {
+            document.getElementById('scienceTitle').value = '';
+            document.getElementById('scienceConcepts').value = '';
+            document.getElementById('scienceExperiments').value = '';
+            document.getElementById('scienceQuestions').value = '';
+        }
+        
+        // News Management
+        function addNews() {
+            const title = document.getElementById('newsTitle').value;
+            const content = document.getElementById('newsContent').value;
+            const date = document.getElementById('newsDate').value;
+            
+            if (!title || !content || !date) {
+                alert('لطفاً تمام فیلدها را پر کنید!');
+                return;
+            }
+            
+            const news = {
+                id: Date.now(),
+                title: title,
+                content: content,
+                date: date
+            };
+            
+            let newsList = JSON.parse(localStorage.getItem('newsList') || '[]');
+            newsList.unshift(news);
+            localStorage.setItem('newsList', JSON.stringify(newsList));
+            
+            // Clear form
+            document.getElementById('newsTitle').value = '';
+            document.getElementById('newsContent').value = '';
+            document.getElementById('newsDate').value = '';
+            
+            alert('خبر با موفقیت اضافه شد!');
+            loadNews();
+        }
+        
+        function loadNews() {
+            const newsList = JSON.parse(localStorage.getItem('newsList') || '[]');
+            const newsContainer = document.getElementById('newsList');
+            
+            if (newsList.length === 0) {
+                newsContainer.innerHTML = '<p class="text-gray-500 text-center">خبری موجود نیست</p>';
+                return;
+            }
+            
+            newsContainer.innerHTML = newsList.map(news => `
+                <div class="bg-green-50 p-3 rounded-lg">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-semibold text-green-800">${news.title}</h4>
+                        <button onclick="deleteNews(${news.id})" class="text-red-500 hover:text-red-700">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-2">${news.content}</p>
+                    <span class="text-xs text-green-600">${news.date}</span>
+                </div>
+            `).join('');
+        }
+        
+        function deleteNews(id) {
+            let newsList = JSON.parse(localStorage.getItem('newsList') || '[]');
+            newsList = newsList.filter(news => news.id !== id);
+            localStorage.setItem('newsList', JSON.stringify(newsList));
+            loadNews();
+        }
+        
+        // Live Class Management
+        function createLiveClass() {
+            const className = document.getElementById('className').value;
+            const teacherName = document.getElementById('teacherName').value;
+            const dateTime = document.getElementById('classDateTime').value;
+            const link = document.getElementById('classLink').value;
+            
+            if (!className || !teacherName || !dateTime || !link) {
+                alert('لطفاً تمام فیلدها را پر کنید!');
+                return;
+            }
+            
+            const liveClass = {
+                id: Date.now(),
+                className: className,
+                teacherName: teacherName,
+                dateTime: dateTime,
+                link: link
+            };
+            
+            let classList = JSON.parse(localStorage.getItem('liveClasses') || '[]');
+            classList.unshift(liveClass);
+            localStorage.setItem('liveClasses', JSON.stringify(classList));
+            
+            // Clear form
+            document.getElementById('className').value = '';
+            document.getElementById('teacherName').value = '';
+            document.getElementById('classDateTime').value = '';
+            document.getElementById('classLink').value = '';
+            
+            alert('کلاس زنده با موفقیت ایجاد شد!');
+            loadLiveClasses();
+        }
+        
+        function loadLiveClasses() {
+            const classList = JSON.parse(localStorage.getItem('liveClasses') || '[]');
+            const classContainer = document.getElementById('liveClassList');
+            
+            if (classList.length === 0) {
+                classContainer.innerHTML = '<p class="text-gray-500 text-center">کلاس زنده‌ای موجود نیست</p>';
+                return;
+            }
+            
+            classContainer.innerHTML = classList.map(liveClass => `
+                <div class="bg-blue-50 p-3 rounded-lg">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-semibold text-blue-800">${liveClass.className}</h4>
+                        <button onclick="deleteLiveClass(${liveClass.id})" class="text-red-500 hover:text-red-700">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-gray-600 text-sm">معلم: ${liveClass.teacherName}</p>
+                    <p class="text-gray-600 text-sm">زمان: ${liveClass.dateTime}</p>
+                    <a href="${liveClass.link}" target="_blank" class="inline-block mt-2 bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm transition-colors">ورود به کلاس</a>
+                </div>
+            `).join('');
+        }
+        
+        function deleteLiveClass(id) {
+            let classList = JSON.parse(localStorage.getItem('liveClasses') || '[]');
+            classList = classList.filter(liveClass => liveClass.id !== id);
+            localStorage.setItem('liveClasses', JSON.stringify(classList));
+            loadLiveClasses();
+        }
+        
+        // Video Management
+        function addVideo() {
+            const title = document.getElementById('videoTitle').value;
+            const subject = document.getElementById('videoSubject').value;
+            const grade = document.getElementById('videoGrade').value;
+            const url = document.getElementById('videoUrl').value;
+            const description = document.getElementById('videoDescription').value;
+            
+            if (!title || !subject || !grade || !url) {
+                alert('لطفاً فیلدهای اجباری را پر کنید!');
+                return;
+            }
+            
+            const video = {
+                id: Date.now(),
+                title: title,
+                subject: subject,
+                grade: grade,
+                url: url,
+                description: description
+            };
+            
+            let videoList = JSON.parse(localStorage.getItem('videoList') || '[]');
+            videoList.unshift(video);
+            localStorage.setItem('videoList', JSON.stringify(videoList));
+            
+            // Clear form
+            document.getElementById('videoTitle').value = '';
+            document.getElementById('videoSubject').value = '';
+            document.getElementById('videoGrade').value = '';
+            document.getElementById('videoUrl').value = '';
+            document.getElementById('videoDescription').value = '';
+            
+            alert('ویدیو با موفقیت اضافه شد!');
+            loadVideos();
+        }
+        
+        function loadVideos() {
+            const videoList = JSON.parse(localStorage.getItem('videoList') || '[]');
+            const videoContainer = document.getElementById('videoList');
+            
+            if (videoList.length === 0) {
+                videoContainer.innerHTML = '<p class="text-gray-500 text-center">ویدیویی موجود نیست</p>';
+                return;
+            }
+            
+            const subjectNames = {
+                'farsi': 'فارسی',
+                'math': 'ریاضی',
+                'science': 'علوم',
+                'social': 'اجتماعی',
+                'art': 'هنر'
+            };
+            
+            videoContainer.innerHTML = videoList.map(video => `
+                <div class="bg-purple-50 p-3 rounded-lg">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-semibold text-purple-800">${video.title}</h4>
+                        <button onclick="deleteVideo(${video.id})" class="text-red-500 hover:text-red-700">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-gray-600 text-sm">درس: ${subjectNames[video.subject]} - پایه ${video.grade}</p>
+                    ${video.description ? `<p class="text-gray-600 text-sm mt-1">${video.description}</p>` : ''}
+                    <a href="${video.url}" target="_blank" class="inline-block mt-2 bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded text-sm transition-colors">مشاهده ویدیو</a>
+                </div>
+            `).join('');
+        }
+        
+        function deleteVideo(id) {
+            let videoList = JSON.parse(localStorage.getItem('videoList') || '[]');
+            videoList = videoList.filter(video => video.id !== id);
+            localStorage.setItem('videoList', JSON.stringify(videoList));
+            loadVideos();
+        }
+        
+        // User Management
+        function addUser() {
+            const fullName = document.getElementById('userFullName').value;
+            const username = document.getElementById('newUsername').value;
+            const password = document.getElementById('newPassword').value;
+            const role = document.getElementById('newUserRole').value;
+            const phone = document.getElementById('userPhone').value;
+            
+            if (!fullName || !username || !password || !role) {
+                alert('لطفاً فیلدهای اجباری را پر کنید!');
+                return;
+            }
+            
+            const user = {
+                id: Date.now(),
+                fullName: fullName,
+                username: username,
+                password: password,
+                role: role,
+                phone: phone
+            };
+            
+            let userList = JSON.parse(localStorage.getItem('userList') || '[]');
+            
+            // Check if username already exists
+            if (userList.some(u => u.username === username)) {
+                alert('این نام کاربری قبلاً استفاده شده است!');
+                return;
+            }
+            
+            userList.unshift(user);
+            localStorage.setItem('userList', JSON.stringify(userList));
+            
+            // Clear form
+            document.getElementById('userFullName').value = '';
+            document.getElementById('newUsername').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('newUserRole').value = '';
+            document.getElementById('userPhone').value = '';
+            
+            alert('کاربر با موفقیت اضافه شد!');
+            loadUsers();
+        }
+        
+        function loadUsers() {
+            const userList = JSON.parse(localStorage.getItem('userList') || '[]');
+            const userContainer = document.getElementById('userList');
+            
+            if (userList.length === 0) {
+                userContainer.innerHTML = '<p class="text-gray-500 text-center">کاربری موجود نیست</p>';
+                return;
+            }
+            
+            const roleNames = {
+                'student': 'دانش‌آموز',
+                'parent': 'والدین',
+                'teacher': 'معلم',
+                'admin': 'مدیر'
+            };
+            
+            userContainer.innerHTML = userList.map(user => `
+                <div class="bg-gray-50 p-3 rounded-lg">
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-semibold text-gray-800">${user.fullName}</h4>
+                        <button onclick="deleteUser(${user.id})" class="text-red-500 hover:text-red-700">
+                            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="text-gray-600 text-sm">نام کاربری: ${user.username}</p>
+                    <p class="text-gray-600 text-sm">نقش: ${roleNames[user.role]}</p>
+                    ${user.phone ? `<p class="text-gray-600 text-sm">تلفن: ${user.phone}</p>` : ''}
+                </div>
+            `).join('');
+        }
+        
+        function deleteUser(id) {
+            let userList = JSON.parse(localStorage.getItem('userList') || '[]');
+            userList = userList.filter(user => user.id !== id);
+            localStorage.setItem('userList', JSON.stringify(userList));
+            loadUsers();
+        }
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96a7a33935a5d2ce',t:'MTc1NDQxMDk5Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
